@@ -18,7 +18,7 @@ class TestIfStatement extends munit.FunSuite:
     )
 
   test("IfStatement"):
-    val _ = Execute(store)(s)
+    Execute(store)(s): Unit
     assert(store - "x" - "y" - "r" isEmpty)
     assert(store("x").get.left.toOption.get == 7)
     assert(store("y").get.left.toOption.get == 6)

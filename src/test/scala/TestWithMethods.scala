@@ -114,7 +114,7 @@ class TestWithMethods extends munit.FunSuite:
   )
 
   test("Methods"):
-    val _ = Execute(store)(c)
+    Execute(store)(c): Unit
     assert(store("b").get.left.toOption.get == 35)
     assert(store("d").get.left.toOption.get == 120)
     assert(store("f").get.left.toOption.get == 30)

@@ -69,7 +69,7 @@ class TestWithInheritance extends munit.FunSuite:
   )
 
   test("Inheritance"):
-    val _ = Execute(store)(c)
+    Execute(store)(c): Unit
     assert(store("u").get.left.toOption.get == 1)
     assert(store("v").get.left.toOption.get == 2)
     assert(store("w").get.left.toOption.get == 3)

@@ -75,7 +75,7 @@ class TestFibonacci extends munit.FunSuite:
   )
 
   test("Fibonacci"):
-    val _ = Execute(store)(c)
+    Execute(store)(c): Unit
     assert(store("v").get.left.toOption.get == 5)
     assert(store("w").get.left.toOption.get == 21)
     assert(store("u").get.left.toOption.get == 2584)

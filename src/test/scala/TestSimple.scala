@@ -80,7 +80,7 @@ class TestSimple extends munit.FunSuite:
         )
       )
     )
-    val _ = Execute(store)(s)
+    Execute(store)(s): Unit
     assert(store.equals(store2)) //
 
 end TestSimple

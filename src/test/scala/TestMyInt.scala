@@ -92,7 +92,7 @@ class TestMyInt extends munit.FunSuite:
   )
 
   test("MyInt"):
-    val _ = Execute(store)(c)
+    Execute(store)(c): Unit
     assert(store("y").get.left.toOption.get == 35)
     assert(store("u").get.left.toOption.get == 48)
     assert(store("v").get.left.toOption.get == 41)

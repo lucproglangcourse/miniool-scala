@@ -69,7 +69,7 @@ class TestWithInheritedFields extends munit.FunSuite:
   )
 
   test("InheritedFields"):
-    val _ = Execute(store)(c)
+    Execute(store)(c): Unit
     assert(store("u").get.left.toOption.get == 7)
     assert(store("v").get.left.toOption.get == 8)
     assert(store("w").get.left.toOption.get == 9)

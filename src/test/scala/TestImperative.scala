@@ -25,7 +25,7 @@ class TestImperative extends munit.FunSuite:
     assert(store("x").get.left.toOption.get == 2)
     assert(store("y").get.left.toOption.get == 3)
     assert(store("r").get.left.toOption.get == 0)
-    val _ = Execute(store)(s)
+    Execute(store)(s): Unit
     // Map(x -> Cell(Left(2)), y -> Cell(Left(0)), r -> Cell(Left(6)))
     assert(store - "x" - "y" - "r" isEmpty)
     assert(store("x").get.left.toOption.get == 2)
