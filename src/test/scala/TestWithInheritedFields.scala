@@ -1,8 +1,7 @@
 package edu.luc.cs.laufer.cs371.miniool
 
-import org.scalatest.funsuite.AnyFunSuite
-
-class TestWithInheritedFields extends AnyFunSuite:
+/** Checks interpretation of field inheritance. */
+class TestWithInheritedFields extends munit.FunSuite:
 
   /*
     class C {
@@ -17,7 +16,7 @@ class TestWithInheritedFields extends AnyFunSuite:
         def set3(v) { super.value = v; }
         def get3() { super.value; }
     }
-  */
+   */
 
   val C = new Clazz(
     Seq("value"),
@@ -69,14 +68,13 @@ class TestWithInheritedFields extends AnyFunSuite:
     Assignment(Variable("z"), Message(Variable("d"), "get3"))
   )
 
-  test("InheritedFields") {
-    Execute(store)(c)
+  test("InheritedFields"):
+    val _ = Execute(store)(c)
     assert(store("u").get.left.toOption.get == 7)
     assert(store("v").get.left.toOption.get == 8)
     assert(store("w").get.left.toOption.get == 9)
     assert(store("x").get.left.toOption.get == 13)
     assert(store("y").get.left.toOption.get == 12)
     assert(store("z").get.left.toOption.get == 13)
-  }
 
 end TestWithInheritedFields

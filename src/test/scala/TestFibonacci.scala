@@ -1,28 +1,27 @@
 package edu.luc.cs.laufer.cs371.miniool
 
-import org.scalatest.funsuite.AnyFunSuite
-
-class TestFibonacci extends AnyFunSuite:
+/** Checks interpretation of recursive Fibonacci computation. */
+class TestFibonacci extends munit.FunSuite:
 
   /*
- * class myFib {
- *     value;
- *     init(that) {
- *         value = that;
- *     }
- *     int helpFib(int k, int fibk1, int fibk2) {
- *       if (value == 0)
- *         return 0;
- *       if (value == k)
- *         return fibk1;
- *       else
- *         return helpFib(k+1, fibk1+fibk2, fibk1);
- *     }
- *     int fib() {
- *       return helpFib(1, 1, 0);
- *    }
- * }
- */
+   * class myFib {
+   *     value;
+   *     init(that) {
+   *         value = that;
+   *     }
+   *     int helpFib(int k, int fibk1, int fibk2) {
+   *       if (value == 0)
+   *         return 0;
+   *       if (value == k)
+   *         return fibk1;
+   *       else
+   *         return helpFib(k+1, fibk1+fibk2, fibk1);
+   *     }
+   *     int fib() {
+   *       return helpFib(1, 1, 0);
+   *    }
+   * }
+   */
 
   val MyFib = new Clazz(
     Seq("value"),
@@ -75,11 +74,10 @@ class TestFibonacci extends AnyFunSuite:
     Assignment(Variable("u"), Message(Variable("y"), "fib"))
   )
 
-  test("Fibonacci") {
-    Execute(store)(c)
+  test("Fibonacci"):
+    val _ = Execute(store)(c)
     assert(store("v").get.left.toOption.get == 5)
     assert(store("w").get.left.toOption.get == 21)
     assert(store("u").get.left.toOption.get == 2584)
-  }
 
 end TestFibonacci

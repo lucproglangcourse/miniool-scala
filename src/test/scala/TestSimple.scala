@@ -1,8 +1,7 @@
 package edu.luc.cs.laufer.cs371.miniool
 
-import org.scalatest.funsuite.AnyFunSuite
-
-class TestSimple extends AnyFunSuite:
+/** Checks interpretation of nested objects and field access. */
+class TestSimple extends munit.FunSuite:
 
   val studentCourseRecord = new Clazz("firstExamScore", "secondExamScore", "totalScore")
   val studentSemRecord = new Clazz("course1", "course2")
@@ -41,24 +40,47 @@ class TestSimple extends AnyFunSuite:
   //    assert(store("r").get.toOption.get.getField("course1").get.right.get.getField("firstExamScore").get.left.toOption.get == 45)
   //  }
 
-  test("Simple2") {
+  test("Simple2"):
     val store2 = Map[String, Cell](
       "q" -> Cell(60),
-      "r" -> Cell(Right(Instance(None, Map(
-        "course1" -> Cell(Right(Instance(None, Map(
-          "firstExamScore" -> Cell(Left(45)),
-          "secondExamScore" -> Cell(Left(35)),
-          "totalScore" -> Cell(Left(60))
-        ), Map()))),
-        "course2" -> Cell(Right(Instance(None, Map(
-          "firstExamScore" -> Cell(Left(45)),
-          "secondExamScore" -> Cell(Left(35)),
-          "totalScore" -> Cell(Left(60))
-        ), Map())))
-      ), Map())))
+      "r" -> Cell(
+        Right(
+          Instance(
+            None,
+            Map(
+              "course1" -> Cell(
+                Right(
+                  Instance(
+                    None,
+                    Map(
+                      "firstExamScore" -> Cell(Left(45)),
+                      "secondExamScore" -> Cell(Left(35)),
+                      "totalScore" -> Cell(Left(60))
+                    ),
+                    Map()
+                  )
+                )
+              ),
+              "course2" -> Cell(
+                Right(
+                  Instance(
+                    None,
+                    Map(
+                      "firstExamScore" -> Cell(Left(45)),
+                      "secondExamScore" -> Cell(Left(35)),
+                      "totalScore" -> Cell(Left(60))
+                    ),
+                    Map()
+                  )
+                )
+              )
+            ),
+            Map()
+          )
+        )
+      )
     )
-    Execute(store)(s)
-    assert(store.equals(store2)) // 
-  }
+    val _ = Execute(store)(s)
+    assert(store.equals(store2)) //
 
 end TestSimple

@@ -1,31 +1,30 @@
 package edu.luc.cs.laufer.cs371.miniool
 
-import org.scalatest.funsuite.AnyFunSuite
-
-class TestMyInt extends AnyFunSuite:
+/** Checks interpretation of arithmetic through objects. */
+class TestMyInt extends munit.FunSuite:
 
   /*
- * class myInt {
- *     var value;
- *     init(that) { value = that; }
- *     itimes(that) { // returns an Integer
- *         if (that) {
- *             return value + this.itimes(that - 1);
- *         } else {
- *             return 0;
- *         }
- *     }
- *     plus(that) { // returns a myInt
- *         local result;
- *         result = new myInt;
- *         result.init(value + that);
- *         return result;
- *     }
- *     // TODO your job: implement the missing methods (minus, uminus, times, intValue)
- * }
- */
+   * class myInt {
+   *     var value;
+   *     init(that) { value = that; }
+   *     itimes(that) { // returns an Integer
+   *         if (that) {
+   *             return value + this.itimes(that - 1);
+   *         } else {
+   *             return 0;
+   *         }
+   *     }
+   *     plus(that) { // returns a myInt
+   *         local result;
+   *         result = new myInt;
+   *         result.init(value + that);
+   *         return result;
+   *     }
+   *     // TODO your job: implement the missing methods (minus, uminus, times, intValue)
+   * }
+   */
 
-  val MyInt: Clazz = new Clazz(
+  lazy val MyInt: Clazz = new Clazz(
     Seq("value"),
     Seq(
       "init" -> (
@@ -47,12 +46,16 @@ class TestMyInt extends AnyFunSuite:
         Seq("result"),
         Sequence(
           Assignment(Variable("result"), New(MyInt)),
-          Message(Variable("result"), "init", Plus(Selection(Variable("this"), "value"), Variable("0"))),
+          Message(
+            Variable("result"),
+            "init",
+            Plus(Selection(Variable("this"), "value"), Variable("0"))
+          ),
           Variable("result")
         )
       )
-    // TODO your job: implement the remaining methods
-    // hint: use "itimes" to implement "times"
+      // TODO your job: implement the remaining methods
+      // hint: use "itimes" to implement "times"
     )
   )
 
@@ -88,11 +91,10 @@ class TestMyInt extends AnyFunSuite:
     Assignment(Variable("v"), Constant(0))
   )
 
-  test("MyInt") {
-    Execute(store)(c)
+  test("MyInt"):
+    val _ = Execute(store)(c)
     assert(store("y").get.left.toOption.get == 35)
     assert(store("u").get.left.toOption.get == 48)
     assert(store("v").get.left.toOption.get == 41)
-  }
 
 end TestMyInt

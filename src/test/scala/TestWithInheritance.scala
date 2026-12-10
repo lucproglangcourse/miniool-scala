@@ -1,9 +1,9 @@
 package edu.luc.cs.laufer.cs371.miniool
 
 import scala.language.postfixOps
-import org.scalatest.funsuite.AnyFunSuite
 
-class TestWithInheritance extends AnyFunSuite:
+/** Checks interpretation of method inheritance. */
+class TestWithInheritance extends munit.FunSuite:
 
   /*
     abstract class C {
@@ -14,7 +14,7 @@ class TestWithInheritance extends AnyFunSuite:
     }
     class E extends D {
             @Override public String hello() { return 4; } }
-  */
+   */
 
   val C = new Clazz(
     Seq(),
@@ -28,7 +28,10 @@ class TestWithInheritance extends AnyFunSuite:
     Seq(),
     Seq(
       "hello" -> (Seq(), Constant(2)),
-      "world" -> (Seq(), Plus(Message(Variable("super"), "hello"), Message(Variable("this"), "hello")))
+      "world" -> (
+        Seq(),
+        Plus(Message(Variable("super"), "hello"), Message(Variable("this"), "hello"))
+      )
     )
   )
 
@@ -65,13 +68,12 @@ class TestWithInheritance extends AnyFunSuite:
     Assignment(Variable("y"), Message(Variable("e"), "world"))
   )
 
-  test("Inheritance") {
-    Execute(store)(c)
+  test("Inheritance"):
+    val _ = Execute(store)(c)
     assert(store("u").get.left.toOption.get == 1)
     assert(store("v").get.left.toOption.get == 2)
     assert(store("w").get.left.toOption.get == 3)
     assert(store("x").get.left.toOption.get == 4)
     assert(store("y").get.left.toOption.get == 5)
-  }
 
 end TestWithInheritance

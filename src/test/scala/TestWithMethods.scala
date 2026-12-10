@@ -1,8 +1,7 @@
 package edu.luc.cs.laufer.cs371.miniool
 
-import org.scalatest.funsuite.AnyFunSuite
-
-class TestWithMethods extends AnyFunSuite:
+/** Checks interpretation of method calls. */
+class TestWithMethods extends munit.FunSuite:
 
   /*
   class MyInt {
@@ -15,9 +14,9 @@ class TestWithMethods extends AnyFunSuite:
     }
     // ...
   }
- */
+   */
 
-  val MyInt: Clazz = new Clazz(
+  lazy val MyInt: Clazz = new Clazz(
     Seq("value"),
     Seq(
       "echo" ->
@@ -29,26 +28,48 @@ class TestWithMethods extends AnyFunSuite:
       "get" ->
         (Seq(), Selection(Variable("this"), "value")),
       "times" ->
-        (Seq("result"), Sequence(
-          Assignment(Variable("result"), Constant(0)),
-          While(Variable("0"), Sequence(
-            Assignment(Variable("0"), Minus(Variable("0"), Constant(1))),
-            Assignment(Variable("result"), Plus(Variable("result"), Selection(Variable("this"), "value")))
-          )),
-          Variable("result")
-        )),
+        (
+          Seq("result"),
+          Sequence(
+            Assignment(Variable("result"), Constant(0)),
+            While(
+              Variable("0"),
+              Sequence(
+                Assignment(Variable("0"), Minus(Variable("0"), Constant(1))),
+                Assignment(
+                  Variable("result"),
+                  Plus(Variable("result"), Selection(Variable("this"), "value"))
+                )
+              )
+            ),
+            Variable("result")
+          )
+        ),
       "fact" ->
-        (Seq("result", "recurse", "aux"), Sequence(
-          Assignment(Variable("recurse"), Selection(Variable("this"), "value")),
-          Assignment(Variable("result"), Constant(1)),
-          While(Variable("recurse"), Sequence(
-            Assignment(Variable("recurse"), Constant(0)),
-            Assignment(Variable("aux"), New(MyInt)),
-            Message(Variable("aux"), "set", Minus(Selection(Variable("this"), "value"), Constant(1))),
-            Assignment(Variable("result"), Message(Variable("this"), "times", Message(Variable("aux"), "fact")))
-          )),
-          Variable("result")
-        ))
+        (
+          Seq("result", "recurse", "aux"),
+          Sequence(
+            Assignment(Variable("recurse"), Selection(Variable("this"), "value")),
+            Assignment(Variable("result"), Constant(1)),
+            While(
+              Variable("recurse"),
+              Sequence(
+                Assignment(Variable("recurse"), Constant(0)),
+                Assignment(Variable("aux"), New(MyInt)),
+                Message(
+                  Variable("aux"),
+                  "set",
+                  Minus(Selection(Variable("this"), "value"), Constant(1))
+                ),
+                Assignment(
+                  Variable("result"),
+                  Message(Variable("this"), "times", Message(Variable("aux"), "fact"))
+                )
+              )
+            ),
+            Variable("result")
+          )
+        )
     )
   )
 
@@ -92,8 +113,8 @@ class TestWithMethods extends AnyFunSuite:
     Assignment(Variable("j"), Message(Variable("e"), "get"))
   )
 
-  test("Methods") {
-    Execute(store)(c)
+  test("Methods"):
+    val _ = Execute(store)(c)
     assert(store("b").get.left.toOption.get == 35)
     assert(store("d").get.left.toOption.get == 120)
     assert(store("f").get.left.toOption.get == 30)
@@ -101,6 +122,5 @@ class TestWithMethods extends AnyFunSuite:
     assert(store("h").get.left.toOption.get == 12)
     assert(store("i").get.left.toOption.get == 7)
     assert(store("j").get.left.toOption.get == 6)
-  }
 
 end TestWithMethods
