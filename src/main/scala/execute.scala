@@ -47,10 +47,12 @@ case class Instance(zuper: Option[Instance], fields: Map[String, Cell], methods:
 
   def getField(name: String): Cell =
     // TODO: your job: replace this result with a meaningful field lookup
+    val _ = name
     Cell(0)
 
   def getScopedMethod(name: String): ScopedMethod =
     // TODO: your job: replace this result with a meaningful method lookup
+    val _ = name
     (Instance(None, Map(), Map()), (Seq(), Constant(0)))
 end Instance
 
@@ -70,11 +72,11 @@ object Execute:
       val rvalue = apply(store)(right)
       lvalue.set(rvalue.get)
     case Sequence(statements*) =>
-      statements.foldLeft(Cell.NULL)((c, s) => apply(store)(s))
+      statements.foldLeft(Cell.NULL)((_, s) => apply(store)(s))
     case While(guard, body) =>
       var gvalue = apply(store)(guard)
       while gvalue.get.isRight || gvalue.get.left.toOption.get != 0 do
-        apply(store)(body)
+        val _ = apply(store)(body)
         gvalue = apply(store)(guard)
       Cell.NULL
     case New(Clazz(zuper, fields, methods)) =>
