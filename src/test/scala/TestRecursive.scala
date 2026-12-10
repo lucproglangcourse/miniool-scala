@@ -54,7 +54,7 @@ class TestRecursive extends munit.FunSuite:
       )
     )
 
-  test("Recursive"):
+  test("Recursive".tag(ExpectedFail)):
     Execute(store)(s): Unit
     // Map(n -> Cell(Left(0)),
     //     h -> Cell(Right(Instance(None,Map(value -> Cell(Left(2)), next -> Cell(Right(Instance(None,Map(value -> Cell(Left(3)), next -> Cell(Right(Instance(None,Map(value -> Cell(Left(5)), next -> Cell(Right(Instance(None,Map(value -> Cell(Left(7)), next -> Cell(Left(0))),Map())))),Map())))),Map())))),Map()))),

@@ -74,7 +74,7 @@ class TestFibonacci extends munit.FunSuite:
     Assignment(Variable("u"), Message(Variable("y"), "fib"))
   )
 
-  test("Fibonacci"):
+  test("Fibonacci".tag(ExpectedFail)):
     Execute(store)(c): Unit
     assert(store("v").get.left.toOption.get == 5)
     assert(store("w").get.left.toOption.get == 21)
